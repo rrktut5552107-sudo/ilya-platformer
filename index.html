@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1226">
+  <meta name="description" content="Илья — платформер в стиле Roblox: три уровня, слаймы, Король слаймов и золотой кубок.">
+  <title>Илья — платформер в стиле Roblox</title>
+  <link rel="icon" href="ilya.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="start">
+  <canvas id="game" aria-label="Игровое поле платформера"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hud" aria-hidden="true">
+    <div class="hud-top">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true"><i></i></span>
+        <span class="brand-text">ILYA'S<br><b>OBBY</b></span>
+      </div>
+
+      <div class="level-pill">
+        <span class="level-kicker">УРОВЕНЬ <b id="level-num">1</b> / 3</span>
+        <span id="level-name">Зелёные холмы</span>
+      </div>
+
+      <div class="hud-actions">
+        <button id="sound-btn" class="icon-btn" type="button" aria-label="Выключить звук" title="Звук">♪</button>
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Пауза" title="Пауза (P)">II</button>
+      </div>
+    </div>
+
+    <div class="players-card">
+      <div class="players-title"><span>Игроки</span><span class="players-count">1</span></div>
+      <div class="player-row">
+        <img src="ilya.png" alt="" class="player-avatar">
+        <div class="player-meta">
+          <b>Илья</b>
+          <small>уровень <span id="player-level">1</span></small>
+        </div>
+        <span class="player-coins"><i class="coin-ico"></i><span id="hud-coins">0</span></span>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat hearts-stat">
+        <div id="hearts" class="hearts" aria-label="Жизни"></div>
+        <div class="health-track"><div id="health-fill" class="health-fill"></div></div>
+      </div>
+      <div class="stat">
+        <span class="coin-ico big"></span>
+        <div><small>МОНЕТЫ</small><b id="coins">0</b></div>
+      </div>
+      <div class="stat">
+        <div><small>ОЧКИ</small><b id="score">0</b></div>
+      </div>
+      <div class="stat">
+        <div><small>ВРЕМЯ</small><b id="timer">00:00</b></div>
+      </div>
+    </div>
+
+    <div id="boss-bar" class="boss-bar hidden">
+      <div class="boss-crown" aria-hidden="true">♛</div>
+      <div class="boss-info">
+        <div class="boss-name"><span>КОРОЛЬ СЛАЙМОВ</span><span id="boss-hp-text">6 / 6</span></div>
+        <div class="boss-track"><div id="boss-fill" class="boss-fill"></div></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Экранные кнопки для телефона -->
+  <div class="touch-controls" aria-label="Сенсорное управление">
+    <div class="touch-left">
+      <button class="touch-btn" id="btn-left" type="button" aria-label="Влево">◀</button>
+      <button class="touch-btn" id="btn-right" type="button" aria-label="Вправо">▶</button>
+    </div>
+    <div class="touch-right">
+      <button class="touch-btn jump" id="btn-jump" type="button" aria-label="Прыжок">ПРЫЖОК</button>
+    </div>
+  </div>
+
+  <!-- Оверлеи: старт, пауза, победа и т.д. -->
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Подсказка повернуть телефон -->
+  <div id="rotate-hint" class="rotate-hint" aria-hidden="true">
+    <div class="rotate-icon">📱</div>
+    <h2>Поверни телефон горизонтально</h2>
+    <p>Так играть удобнее: экран станет шире, а кнопки — под пальцами.</p>
+  </div>
+
+  <noscript>Для игры нужен включённый JavaScript.</noscript>
+  <script src="game.js"></script>
+</body>
+</html>
